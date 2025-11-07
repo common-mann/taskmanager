@@ -48,9 +48,9 @@ public class SecurityConfig {
                 .accessDeniedPage("/access-denied")
             );
 
-        // For H2 console in development (remove in production)
-        http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
-        http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
+        // Remove H2 console configurations for production
+        // http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
+        // http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
 
         return http.build();
     }
