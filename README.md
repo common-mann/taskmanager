@@ -20,7 +20,7 @@ A complete task management application built with Spring Boot, Spring Security, 
 
 ## Live Demo
 
-https://taskmanager-demo-app.onrender.com
+https://taskmanager-1-q6qt.onrender.com
 
 ## Local Development
 
@@ -35,6 +35,8 @@ This application is deployed on [Render] and uses PostgreSQL as the production d
 
 ## Author
 
-[Your Name]
-- GitHub: [Your GitHub Profile]
-- LinkedIn: [Your LinkedIn Profile]
+Nagaraju Kanikarapu
+- GitHub: https://github.com/common-mann
+- LinkedIn: linkedin.com/in/nagaraju-kanikarapu-205a04347
+
+

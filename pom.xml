@@ -76,7 +76,8 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
+            <!-- <scope>runtime</scope> -->
+            <!-- Removed scope runtime for production -->
         </dependency>
         
         <dependency>
