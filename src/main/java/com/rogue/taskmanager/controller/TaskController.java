@@ -63,31 +63,32 @@ public class TaskController {
         return "tasks";
     }
 
-    @PostMapping("/add")
-    public String addTask(@ModelAttribute("newTask") Task task,
-                         @RequestParam(value = "dueDate", required = false) String dueDate,
-                         RedirectAttributes redirectAttributes) {
-        try {
-            User currentUser = getCurrentUser();
-            task.setUser(currentUser);
-            
-            if (dueDate != null && !dueDate.isEmpty()) {
-                task.setDueDate(LocalDate.parse(dueDate));
-            }
-            
-            // Ensure completed is not null
-            if (task.getCompleted() == null) {
-                task.setCompleted(false);
-            }
-            
-            taskService.createTask(task);
-            redirectAttributes.addFlashAttribute("success", "Task added successfully!");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("error", "Error adding task: " + e.getMessage());
-            e.printStackTrace(); // This will help debug
+@PostMapping("/add")
+public String addTask(@RequestParam String title,
+                     @RequestParam(required = false) String description,
+                     @RequestParam(required = false) String category,
+                     @RequestParam(required = false) String dueDate,
+                     RedirectAttributes redirectAttributes) {
+    try {
+        User currentUser = getCurrentUser();
+        Task task = new Task();
+        task.setTitle(title);
+        task.setDescription(description);
+        task.setCategory(category);
+        task.setUser(currentUser);
+        
+        if (dueDate != null && !dueDate.isEmpty()) {
+            task.setDueDate(LocalDate.parse(dueDate));
         }
-        return "redirect:/tasks";
+        
+        taskService.createTask(task);
+        redirectAttributes.addFlashAttribute("success", "Task added successfully!");
+    } catch (Exception e) {
+        redirectAttributes.addFlashAttribute("error", "Error adding task: " + e.getMessage());
+        e.printStackTrace();
     }
+    return "redirect:/tasks";
+}
 
     @PostMapping("/{id}/toggle")
     public String toggleTaskCompletion(@PathVariable Long id, RedirectAttributes redirectAttributes) {

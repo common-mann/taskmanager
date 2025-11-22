@@ -49,8 +49,7 @@ public class TaskService {
     }
 
     public long getTotalTaskCount(User user) {
-        return taskRepository.countByUserAndCompleted(user, true) + 
-               taskRepository.countByUserAndCompleted(user, false);
+        return taskRepository.countByUser(user); // Use the new method
     }
 
     public List<Task> getTodayTasks(User user) {

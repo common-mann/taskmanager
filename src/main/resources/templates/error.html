@@ -7,12 +7,22 @@
 </head>
 <body>
     <div class="container mt-5">
-        <div class="alert alert-danger">
-            <h2>Something went wrong!</h2>
-            <p th:text="${error}">Error message</p>
-            <p th:text="${status}">Status code</p>
-            <a href="/tasks" class="btn btn-primary">Go Back to Tasks</a>
-            <a href="/logout" class="btn btn-secondary">Logout</a>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h2 class="text-danger">Oops! Something went wrong</h2>
+                        <p th:text="${error}" class="lead"></p>
+                        <p class="text-muted">Error Code: <span th:text="${status}"></span></p>
+                        
+                        <div class="mt-4">
+                            <a href="/tasks" class="btn btn-primary me-2">Go to Tasks</a>
+                            <a href="/login" class="btn btn-outline-secondary me-2">Login</a>
+                            <a href="/" class="btn btn-outline-primary">Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </body>

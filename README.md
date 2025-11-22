@@ -20,7 +20,7 @@ A complete task management application built with Spring Boot, Spring Security, 
 
 ## Live Demo
 
-[Add your deployed application URL here]
+https://taskmanager-demo-app.onrender.com
 
 ## Local Development
 
@@ -31,7 +31,7 @@ A complete task management application built with Spring Boot, Spring Security, 
 
 ## Deployment
 
-This application is deployed on [Heroku/Railway/Render] and uses PostgreSQL as the production database.
+This application is deployed on [Render] and uses PostgreSQL as the production database.
 
 ## Author
 

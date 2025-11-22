@@ -19,7 +19,7 @@ public class AuthController {
 
     @GetMapping("/")
     public String home() {
-        return "redirect:/tasks";
+        return "home"; // This will show the home page
     }
 
     @GetMapping("/login")
@@ -39,6 +39,11 @@ public class AuthController {
     public String showRegistrationForm(Model model) {
         model.addAttribute("user", new User());
         return "register";
+    }
+
+    @GetMapping("/dashboard")
+    public String dashboard() {
+        return "dashboard";
     }
 
     @PostMapping("/register")

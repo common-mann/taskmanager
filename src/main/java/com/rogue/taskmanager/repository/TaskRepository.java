@@ -13,4 +13,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByUserAndCompletedOrderByDueDateAsc(User user, Boolean completed);
     List<Task> findByUserAndCategoryOrderByDueDateAsc(User user, String category);
     long countByUserAndCompleted(User user, Boolean completed);
+    long countByUser(User user); // Added this method
+
 }
